@@ -1,0 +1,49 @@
+{
+ "receipt": {
+  "cutoff": 0.9996,
+  "use_rules": true,
+  "dev_with_rules": {
+   "documents": 100,
+   "fully_correct": 37,
+   "straight_through": 0,
+   "stp_rate": 0.0,
+   "stp_fully_correct": null,
+   "wrong_but_straight_through": 0,
+   "wrong_docs_stopped": 1.0
+  },
+  "dev_without_rules": {
+   "documents": 100,
+   "fully_correct": 37,
+   "straight_through": 0,
+   "stp_rate": 0.0,
+   "stp_fully_correct": null,
+   "wrong_but_straight_through": 0,
+   "wrong_docs_stopped": 1.0
+  },
+  "dev_fields": 1206
+ },
+ "gst_invoice": {
+  "cutoff": 0.0656,
+  "use_rules": true,
+  "dev_with_rules": {
+   "documents": 200,
+   "fully_correct": 168,
+   "straight_through": 169,
+   "stp_rate": 0.845,
+   "stp_fully_correct": 0.9941,
+   "wrong_but_straight_through": 1,
+   "wrong_docs_stopped": 0.9688
+  },
+  "dev_without_rules": {
+   "documents": 200,
+   "fully_correct": 168,
+   "straight_through": 200,
+   "stp_rate": 1.0,
+   "stp_fully_correct": 0.84,
+   "wrong_but_straight_through": 32,
+   "wrong_docs_stopped": 0.0
+  },
+  "dev_fields": 10614
+ },
+ "cutoff": 0.0656
+}

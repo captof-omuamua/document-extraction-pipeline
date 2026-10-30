@@ -1,0 +1,16 @@
+# Environments and caches
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Datasets, generated documents, model outputs, run state: rebuilt by scripts
+data/
+outputs/
+logs/
+n8n_data/
+
+# Unsloth writes compiled kernels next to where training runs
+unsloth_compiled_cache/

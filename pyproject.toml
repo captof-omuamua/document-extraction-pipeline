@@ -1,0 +1,62 @@
+[project]
+name = "document-extraction-pipeline"
+version = "0.1.0"
+description = "Receipts and invoices to checked, structured data, with human review"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sisir Kausthubh" }]
+# CPU-only: the GPU work runs in a separate vLLM server and training environment.
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "pillow>=10",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "langgraph>=0.6",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "aiosqlite>=0.20",
+    "mcp>=1.10",
+    "openpyxl>=3.1",
+    "pypdfium2>=4.30",
+]
+
+[project.optional-dependencies]
+# Data building and OCR (heavier, still CPU)
+data = [
+    "pyarrow>=15",
+    "huggingface-hub>=0.24",
+    "reportlab>=4.0",
+    "faker>=25",
+    "rapidocr-onnxruntime>=1.4",
+    "zss>=1.2",
+    "nltk>=3.8",
+]
+sheets = ["gspread>=6.0"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "matplotlib>=3.8", "faker>=25"]
+
+[project.scripts]
+docx-extract-mcp = "docx_extract.mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docx_extract"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/docx_extract/donut_eval.py", "unsloth_compiled_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

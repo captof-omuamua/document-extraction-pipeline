@@ -1,0 +1,18 @@
+services:
+  # Workflow automation: new document (webhook) -> extraction API -> Slack if it needs review.
+  # Host network + loopback only: n8n reaches the API on 127.0.0.1; nothing is exposed.
+  n8n:
+    image: n8nio/n8n:1.123.85
+    network_mode: host
+    environment:
+      - N8N_LISTEN_ADDRESS=127.0.0.1
+      - N8N_PORT=5679
+      - N8N_SECURE_COOKIE=false
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - DOCX_URL=${DOCX_URL:-http://127.0.0.1:8080}
+      - DOCX_API_KEY=${DOCX_API_KEY:-change-me}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-http://127.0.0.1:8080/mock/slack}
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - ./n8n:/home/node/workflows:ro

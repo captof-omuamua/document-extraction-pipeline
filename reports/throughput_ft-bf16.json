@@ -1,0 +1,31 @@
+{
+ "label": "ft-bf16",
+ "model": "/home/garud/document-extraction-pipeline/outputs/docx-qwen35-4b-merged",
+ "max_side": 1280,
+ "rows": [
+  {
+   "parallel": 8,
+   "documents": 250,
+   "pages": 256,
+   "pages_per_s": 0.99,
+   "gpu_hours_per_million_pages": 280.5,
+   "inr_per_1000_pages": 16.06
+  },
+  {
+   "parallel": 16,
+   "documents": 250,
+   "pages": 256,
+   "pages_per_s": 1.4,
+   "gpu_hours_per_million_pages": 199.0,
+   "inr_per_1000_pages": 11.4
+  },
+  {
+   "parallel": 32,
+   "documents": 250,
+   "pages": 256,
+   "pages_per_s": 1.69,
+   "gpu_hours_per_million_pages": 164.3,
+   "inr_per_1000_pages": 9.41
+  }
+ ]
+}

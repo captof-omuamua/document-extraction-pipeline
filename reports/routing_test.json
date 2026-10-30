@@ -1,0 +1,36 @@
+{
+ "receipt": {
+  "documents": 100,
+  "fully_correct": 35,
+  "straight_through": 0,
+  "stp_rate": 0.0,
+  "stp_fully_correct": null,
+  "wrong_but_straight_through": 0,
+  "wrong_docs_stopped": 1.0
+ },
+ "gst_test_seen_vlm_ft.jsonl": {
+  "documents": 150,
+  "fully_correct": 126,
+  "straight_through": 126,
+  "stp_rate": 0.84,
+  "stp_fully_correct": 1.0,
+  "wrong_but_straight_through": 0,
+  "wrong_docs_stopped": 1.0
+ },
+ "gst_test_unseen_vlm_ft.jsonl": {
+  "documents": 150,
+  "fully_correct": 136,
+  "straight_through": 136,
+  "stp_rate": 0.9067,
+  "stp_fully_correct": 1.0,
+  "wrong_but_straight_through": 0,
+  "wrong_docs_stopped": 1.0
+ },
+ "checks": {
+  "planted": 76,
+  "stopped": 76,
+  "catch_rate": 1.0,
+  "clean": 124,
+  "rule_false_alarms_on_correct_extractions": 0
+ }
+}
